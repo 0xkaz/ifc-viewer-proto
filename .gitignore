@@ -6,3 +6,5 @@ coverage/
 AGENTS.md
 TASK.md
 REPORT.md
+.playwright-browsers/
+scripts/take-screenshots.cjs

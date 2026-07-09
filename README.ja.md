@@ -8,6 +8,12 @@ IFC4 ファイルを That Open Engine、three.js、web-ifc で検証するため
 
 このリポジトリは、`fixtures/golden-house.ifc` が実際のブラウザ BIM ビューア構成で開けるかを確認するための実験です。対象は IFC プレビュー挙動の検証に限り、BIM オーサリングやモデル管理を目的にした本格アプリではありません。
 
+## スクリーンショット
+
+![golden-house.ifc を読み込んだ IFC Preview ビューアと検証パネル](screenshots/viewer-app.png)
+
+起動時に `fixtures/golden-house.ifc` を自動読み込みし、3D ビューポートと IFC4 検証サマリを並べて表示します。
+
 ## 必要環境
 
 - Node.js 22+

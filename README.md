@@ -8,6 +8,12 @@ Experimental browser IFC viewer for validating IFC4 files with That Open Engine,
 
 This repository is an experiment to check whether the `fixtures/golden-house.ifc` IFC4 fixture can be opened by a real browser BIM viewer stack. It is intentionally narrow in scope and should be read as a verification log for IFC preview behavior, not as a product or a full BIM authoring or model management application.
 
+## Screenshot
+
+![IFC Preview viewer showing golden-house.ifc with the validation panel](screenshots/viewer-app.png)
+
+The viewer loads `fixtures/golden-house.ifc` automatically and shows the IFC4 validation summary alongside the 3D viewport.
+
 ## Requirements
 
 - Node.js 22+
