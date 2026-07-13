@@ -153,6 +153,7 @@ async function loadIfcBuffer(buffer: ArrayBuffer, fileName: string) {
 
     const model = await state.ifcLoader.load(new Uint8Array(buffer.slice(0)));
     model.name = fileName;
+    styleModel(model, stats);
     state.world.scene.three.add(model);
     state.model = model;
 
@@ -177,7 +178,7 @@ async function getViewerState(): Promise<ViewerState> {
 
   await components.init();
   scene.setup();
-  scene.three.background = new THREE.Color(0xf7f8f5);
+  scene.three.background = new THREE.Color(0x30373a);
 
   addLights(scene.three);
 
@@ -206,10 +207,35 @@ async function setupIfcLoader(ifcLoader: IfcLoader) {
   });
 }
 
+const MODEL_BASE_COLOR = 0xd7dbd4;
+const SPACE_COLOR = 0xb9c7dd;
+
+function styleModel(model: FragmentsGroup, stats: IfcStats) {
+  model.traverse((child) => {
+    const mesh = child as THREE.Mesh;
+    if (!mesh.isMesh) return;
+
+    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    for (const material of materials) {
+      const lambert = material as THREE.MeshLambertMaterial;
+      if (lambert.color) lambert.color.set(MODEL_BASE_COLOR);
+    }
+  });
+
+  const spaceColor = new THREE.Color(SPACE_COLOR);
+  for (const entry of stats.globalIds) {
+    if (entry.type !== "IfcSpace") continue;
+
+    const fragmentId = model.keyFragments.get(entry.expressId);
+    const fragment = model.items.find((item) => item.id === fragmentId);
+    fragment?.setColor(spaceColor, [entry.expressId], true);
+  }
+}
+
 function addLights(scene: THREE.Scene) {
-  const ambient = new THREE.AmbientLight(0xffffff, 1.8);
-  const key = new THREE.DirectionalLight(0xffffff, 2.4);
-  const fill = new THREE.DirectionalLight(0xc7d7ff, 1.1);
+  const ambient = new THREE.AmbientLight(0xffffff, 0.55);
+  const key = new THREE.DirectionalLight(0xffffff, 1.35);
+  const fill = new THREE.DirectionalLight(0xc7d7ff, 0.5);
 
   key.position.set(8, -10, 12);
   fill.position.set(-8, 10, 6);
